@@ -9,9 +9,6 @@
 ## Walltime 
 #SBATCH --time=01:00:00
 
-## forecast reservation
-#SBATCH --reservation=forecast
-
 ## Set memory use. Each slice (32 cores) has 256G
 #SBATCH --mem=128G
 
@@ -44,8 +41,8 @@ LOd=/gscratch/macc/$CURRENT_USER/LO/driver
 
 python3 $LOd/driver_forcing00.py -g cas7 -r forecast -f tide01 -k True -kuser pmacc > $LOd/tide01_cas7.log
 
-python3 $LOd/driver_forcing00.py -g cas7 -r forecast -f atm02 -k True -kuser pmacc > $LOd/atm02_cas7.log
-
 python3 $LOd/driver_forcing00.py -g cas7 -r forecast -f ocnG01 -do_bio True -k True -kuser pmacc > $LOd/ocnG01_cas7.log
 
 python3 $LOd/driver_forcing00.py -g cas7 -r forecast -tP trapsP01 -f trapsN00 -k True -kuser pmacc > $LOd/trapsN00_cas7.log
+
+python3 $LOd/driver_forcing00.py -g cas7 -r forecast -f atm02 -k True -kuser pmacc > $LOd/atm02_cas7.log
