@@ -9,6 +9,9 @@
 ## Walltime 
 #SBATCH --time=01:00:00
 
+## forecast reservation
+#SBATCH --reservation=forecast
+
 ## Set memory use. Each slice (32 cores) has 256G
 #SBATCH --mem=128G
 
